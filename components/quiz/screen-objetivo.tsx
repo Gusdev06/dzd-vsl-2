@@ -24,7 +24,9 @@ export function ScreenObjetivo({ onNext }: ScreenObjetivoProps) {
     const options = [
         "Divulgar meu negócio usando uma Influencer de IA",
         "Criar conteúdos com produtos da minha loja",
-        "Fazer UGC e vender vídeos para empresas"
+        "Fazer UGC e vender vídeos para empresas",
+        "Monetizar como afiliado (TikTok Shop e Shopee)",
+        "Outro"
     ]
 
     return (
