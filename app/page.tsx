@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import Script from "next/script"
+import { ScreenAula } from "@/components/quiz/screen-aula"
 import { ScreenEntrada } from "@/components/quiz/screen-entrada"
 import { ScreenObjetivo } from "@/components/quiz/screen-objetivo"
 import { ScreenDesafio } from "@/components/quiz/screen-desafio"
@@ -22,7 +23,7 @@ export default function QuizFunil() {
   const [isTransitioning, setIsTransitioning] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  const totalScreens = 11
+  const totalScreens = 12
 
   const goToNext = () => {
     if (isTransitioning) return
@@ -55,29 +56,31 @@ export default function QuizFunil() {
 
     switch (currentScreen) {
       case 1:
-        return <ScreenEntrada {...screenProps} />
+        return <ScreenAula {...screenProps} />
       case 2:
-        return <ScreenObjetivo {...screenProps} />
+        return <ScreenEntrada {...screenProps} />
       case 3:
-        return <ScreenDesafio {...screenProps} />
+        return <ScreenObjetivo {...screenProps} />
       case 4:
-        return <ScreenRevelacao {...screenProps} />
+        return <ScreenDesafio {...screenProps} />
       case 5:
-        return <ScreenProvaResultado {...screenProps} />
+        return <ScreenRevelacao {...screenProps} />
       case 6:
-        return <ScreenUgcDemo {...screenProps} />
+        return <ScreenProvaResultado {...screenProps} />
       case 7:
-        return <ScreenVideosNegocios {...screenProps} />
+        return <ScreenUgcDemo {...screenProps} />
       case 8:
-        return <ScreenVideoMovimentos {...screenProps} />
+        return <ScreenVideosNegocios {...screenProps} />
       case 9:
-        return <ScreenPossibilidades {...screenProps} />
+        return <ScreenVideoMovimentos {...screenProps} />
       case 10:
-        return <ScreenDecisao {...screenProps} />
+        return <ScreenPossibilidades {...screenProps} />
       case 11:
+        return <ScreenDecisao {...screenProps} />
+      case 12:
         return <ScreenOferta />
       default:
-        return <ScreenEntrada {...screenProps} />
+        return <ScreenAula {...screenProps} />
     }
   }
 
